@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Skill Tracker</title>
+    <link rel="stylesheet" href="ass4css.css">
+</head>
+
+<body>
+
+<h1>Employee Skill Tracker Dashboard</h1>
+
+<div class="main">
+
+<div class="formBox">
+    <h2>Add Employee</h2>
+
+    <form id="employeeForm">
+
+        <label>Name</label>
+        <input id="name">
+        <div class="error" id="nameError"></div>
+
+        <label>Email</label>
+        <input id="email">
+        <div class="error" id="emailError"></div>
+
+        <label>Department</label>
+        <select id="department">
+            <option value="">Select</option>
+            <option>Engineering</option>
+            <option>HR</option>
+            <option>Sales</option>
+            <option>Finance</option>
+        </select>
+        <div class="error" id="deptError"></div>
+
+        <label>Skills</label>
+        <div class="skillBox">
+            <input type="checkbox" value="HTML"> HTML
+            <input type="checkbox" value="CSS"> CSS
+            <input type="checkbox" value="JavaScript"> JavaScript
+            <input type="checkbox" value="Python"> Python
+            <input type="checkbox" value="SQL"> SQL
+        </div>
+        <div class="error" id="skillError"></div>
+
+        <label>
+            <input type="checkbox" id="certified"> Certified?
+        </label>
+
+        <button type="submit">Add Employee</button>
+
+        <p id="success"></p>
+
+    </form>
+</div>
+
+<div class="tableBox">
+
+    <div class="filters">
+        <button onclick="filterEmployees('All')">All</button>
+        <button onclick="filterEmployees('Engineering')">Engineering</button>
+        <button onclick="filterEmployees('HR')">HR</button>
+        <button onclick="filterEmployees('Sales')">Sales</button>
+         <button onclick="filterEmployees('Finance')">Finance</button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Department</th>
+                <th>Skills</th>
+                <th>Certified</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="empTable"></tbody>
+    </table>
+
+    <div class="stats">
+        <h3>Statistics</h3>
+
+        <p>Total Employees: <span id="total"></span></p>
+        <p>Certified: <span id="cert"></span></p>
+        <p>Non Certified: <span id="noncert"></span></p>
+        <p>Most Common Skill: <span id="common"></span></p>
+    </div>
+
+</div>
+
+</div>
+
+<script src="ass4js.js"></script>
+
+</body>
+</html>
